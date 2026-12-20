@@ -1,0 +1,19 @@
+# 微信取证分析系统 · Python 依赖（Windows x64 / Python 3.12）
+# 说明：发布安装包已内置整套 runtime，普通用户无需运行 pip。
+# 从源码运行 / 开发时安装本文件；版本按 2.2.2 内置 runtime 的实际版本固定。
+
+PySide6-Essentials==6.12.1
+shiboken6==6.12.1
+pycryptodome==3.23.0
+python-docx==1.2.0
+lxml==6.2.1
+zstandard==0.25.0
+frida==17.18.0
+requests==2.34.2
+silk-python==0.2.9
+cffi==2.1.1
+typing-extensions==4.16.0
+
+# 可选（不在 Python 依赖内）：
+#   ffmpeg / ffprobe —— HEVC 视频派生 H.264 播放副本；需在 PATH 或
+#   %LOCALAPPDATA%\Microsoft\WinGet\Links\ffmpeg.exe

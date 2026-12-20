@@ -1,0 +1,105 @@
+{
+  "strategies": {
+    "wechat-4914a621a810ecbc": {
+      "version": "4.1.12.26",
+      "dll_size": 191480360,
+      "dll_sha256": "4914a621a810ecbc0a132b6ff8f612658cfce323d3989b3e5fe32d4ff343ba46",
+      "verified": true,
+      "offsets": {
+        "codec": 55075136
+      },
+      "kdf": {
+        "pbkdf2_hash": "sha512",
+        "iterations": 256000,
+        "dklen": 32,
+        "mac_salt_xor": "0x3A",
+        "mac_iterations": 2,
+        "page_size": 4096,
+        "reserve": 80
+      },
+      "note": "来自交接包（旧机 4.1.12.26 验证），codec=0x3486140"
+    },
+    "wechat-3a65d5f38991e321": {
+      "version": "4.1.15.12",
+      "dll_size": 201549872,
+      "dll_sha256": "3a65d5f38991e32129afa83bc1c92b29babf316199b67c7a47614a9100fb03ca",
+      "verified": true,
+      "offsets": {
+        "codec": 55998000
+      },
+      "kdf": {
+        "pbkdf2_hash": "sha512",
+        "iterations": 256000,
+        "dklen": 32,
+        "mac_salt_xor": "0x3A",
+        "mac_iterations": 2,
+        "page_size": 4096,
+        "reserve": 80
+      },
+      "note": "4.1.15.12 验证记录，codec=0x3567630"
+    },
+    "wechat-10f8e995453e2da4": {
+      "version": "4.1.15.13",
+      "dll_path": "D:\\Weixin\\4.1.15.13\\Weixin.dll",
+      "dll_size": 201552944,
+      "dll_sha256": "10f8e995453e2da46d4f2b5080cd6da1f13cc5147746adc119ceae38cb039de5",
+      "verified": true,
+      "verified_at": "2026-09-22 22:31:53",
+      "offsets": {
+        "codec": 56007152
+      },
+      "kdf": {
+        "pbkdf2_hash": "sha512",
+        "iterations": 256000,
+        "dklen": 32,
+        "mac_salt_xor": "0x3A",
+        "mac_iterations": 2,
+        "page_size": 4096,
+        "reserve": 80
+      },
+      "note": "本机 4.1.15.13 验证（2026-09-22 frida_hook 真实登录 HMAC 通过），codec=0x35699F0。微信已从 4.1.13.12 自动升级。",
+      "mmv1_strings": [
+        122510244,
+        155788824
+      ],
+      "candidates": [
+        {
+          "rva": 56007152,
+          "refs": [
+            {
+              "lea_rva": 56007209,
+              "string_rva": 155788824
+            }
+          ],
+          "score": [
+            1,
+            -1,
+            57,
+            56007152
+          ],
+          "rank": 1
+        }
+      ]
+    },
+    "wechat-e1d01a986b4f2328": {
+      "version": "0.0.0.587",
+      "dll_path": "D:\\Weixin\\4.2.1.11\\Weixin.dll",
+      "dll_size": 205896232,
+      "dll_sha256": "e1d01a986b4f23288847b684e9fceb3e1bda873231ae856bb365db5d0bd02bd5",
+      "verified": true,
+      "verified_at": "2026-12-08 22:40:13",
+      "offsets": {
+        "codec": 55802912
+      },
+      "kdf": {
+        "pbkdf2_hash": "sha512",
+        "iterations": 256000,
+        "dklen": 32,
+        "mac_salt_xor": "0x3A",
+        "mac_iterations": 2,
+        "page_size": 4096,
+        "reserve": 80
+      }
+    }
+  }
+}

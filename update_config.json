@@ -1,0 +1,7 @@
+{
+  "enabled": false,
+  "source": "",
+  "channel": "stable",
+  "auto_check": false,
+  "timeout_sec": 15
+}

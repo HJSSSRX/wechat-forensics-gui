@@ -1,0 +1,38 @@
+# 可选 GitHub Actions 语法检查样例。
+# 当前仓库未启用（推送账号的 OAuth token 没有 workflow scope）；
+# 在 GitHub 授予 workflow 权限后，把本文件复制到 .github/workflows/ci.yml 即可启用。
+name: Syntax CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    name: Python 3.12 syntax check (Windows)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Byte-compile sources (no real data required)
+        shell: pwsh
+        run: |
+          python -m compileall -q app analyze wechat qq web tools `
+            forensics_app.py workbench_app.py oneclick.py accounts.py audit.py `
+            evidence.py export_fav_biz.py export_moments.py search_messages.py update.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Check required assets & version
+        shell: pwsh
+        run: |
+          python -c "import json,pathlib; v=json.loads(pathlib.Path('version.json').read_text(encoding='utf-8')); assert v['version']=='2.2.2'; print('version', v['version'])"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          foreach ($p in @('app/workbench/restore_template/index.html','app/workbench/restore_template/app.js','app/workbench/restore_template/style.css','wechat/wx_key.dll','analyze/assets/echarts.min.js')) {
+            if (-not (Test-Path -LiteralPath $p)) { throw "missing $p" }
+          }
