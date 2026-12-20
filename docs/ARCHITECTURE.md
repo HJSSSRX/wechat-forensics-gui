@@ -97,7 +97,7 @@ flowchart TD
 ## 6. 发布与构建
 
 - 源码运行：`requirements.txt` + 系统 Python 3.12；或直接使用 Release 安装包（内置 runtime）。
-- 安装包：Release 资产 `微信取证分析系统-2.2.2-安装程序.exe`，Inno Setup 6 中文向导、按当前用户安装、带 WinExe 启动器与内置 runtime。
+- 安装包：Release 资产 `WeChat-Forensics-2.2.2-Setup.exe`，Inno Setup 6 中文向导、按当前用户安装、带 WinExe 启动器与内置 runtime。
 - 仓库内**不提交** `runtime/` 与安装包；安装包通过 GitHub Releases 分发。
 - CI 仅做语法编译检查；真实取证链路需 Windows + 本机微信 + 授权数据，无法在公共 CI 运行。
 

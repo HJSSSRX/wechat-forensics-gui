@@ -22,7 +22,7 @@
 
 ## 1. 安装
 
-1. 双击安装程序：`微信取证分析系统-2.2.2-安装程序.exe`。
+1. 双击安装程序：`WeChat-Forensics-2.2.2-Setup.exe`。
 2. 按向导选择安装位置。默认安装在当前用户目录：
    `%LOCALAPPDATA%\Programs\微信取证分析系统`
    **不需要管理员权限，不需要安装 Python，不需要联网。**
@@ -208,7 +208,7 @@ A：本版本关闭了原 1.0.x 的在线自动更新（避免被旧更新源覆
 
 | 项目 | 内容 |
 | --- | --- |
-| 文件名 | `微信取证分析系统-2.2.2-安装程序.exe` |
+| 文件名 | `WeChat-Forensics-2.2.2-Setup.exe` |
 | 大小 | 76,253,764 字节（约 72.72 MB） |
 | SHA-256 | `303D0A78012D4D5434A801217E8D1095AF6910AA080CA96FE25001FF67D1BDB3` |
 | 安装包格式 | Inno Setup 6 安装向导（简体中文） |
@@ -221,10 +221,10 @@ A：本版本关闭了原 1.0.x 的在线自动更新（避免被旧更新源覆
 
 ```powershell
 # 与同目录 SHA256SUMS.txt 中的值对比
-Get-FileHash .\微信取证分析系统-2.2.2-安装程序.exe -Algorithm SHA256
+Get-FileHash .\WeChat-Forensics-2.2.2-Setup.exe -Algorithm SHA256
 ```
 
-`SHA256SUMS.txt` 中的标准行格式为 `<64位SHA256> *微信取证分析系统-2.2.2-安装程序.exe`；
+`SHA256SUMS.txt` 中的标准行格式为 `<64位SHA256> *WeChat-Forensics-2.2.2-Setup.exe`；
 只有计算值与发布值完全一致时才建议安装。
 
 ### B. 安装向导说明
@@ -240,10 +240,10 @@ Get-FileHash .\微信取证分析系统-2.2.2-安装程序.exe -Algorithm SHA256
 
 ```powershell
 # 静默安装到指定目录（默认不创建桌面快捷方式；加 /TASKS="desktopicon" 可创建）
-.\微信取证分析系统-2.2.2-安装程序.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR="D:\Apps\微信取证分析系统" /LOG="install.log"
+.\WeChat-Forensics-2.2.2-Setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR="D:\Apps\微信取证分析系统" /LOG="install.log"
 
 # 静默安装并使用默认目录（%LOCALAPPDATA%\Programs\微信取证分析系统）
-.\微信取证分析系统-2.2.2-安装程序.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /LOG="install.log"
+.\WeChat-Forensics-2.2.2-Setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /LOG="install.log"
 
 # 静默卸载（默认保留用户数据）
 & "D:\Apps\微信取证分析系统\unins000.exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
@@ -283,7 +283,7 @@ Get-FileHash .\微信取证分析系统-2.2.2-安装程序.exe -Algorithm SHA256
 
 | 文件 | 说明 |
 | --- | --- |
-| `微信取证分析系统-2.2.2-安装程序.exe` | 安装程序（唯一需要分发的可执行文件） |
+| `WeChat-Forensics-2.2.2-Setup.exe` | 安装程序（唯一需要分发的可执行文件） |
 | `使用说明.md` | 本说明 |
 | `CHANGELOG.md` | 版本说明、验证摘要、已知限制 |
 | `SHA256SUMS.txt` | 安装包 SHA-256 校验值 |

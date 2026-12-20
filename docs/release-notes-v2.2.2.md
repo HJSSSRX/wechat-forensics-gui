@@ -5,7 +5,7 @@
 
 ## 下载
 
-- **微信取证分析系统-2.2.2-安装程序.exe**
+- **WeChat-Forensics-2.2.2-Setup.exe**
   - 76,253,764 字节（约 72.72 MB）
   - SHA-256：`303D0A78012D4D5434A801217E8D1095AF6910AA080CA96FE25001FF67D1BDB3`
 - `SHA256SUMS.txt`
@@ -47,8 +47,8 @@ Windows 10/11 x64；默认按当前用户安装，无需管理员权限、无需
 
 - 可见 Edge（非 headless）实测：H.264 视频 `currentTime` 前进、`720×1280`、`paused=false`、`error=null`；语音展开/复制/另存；真实系统保存对话框；`console_errors=[]`。
 - 371 条视频仅缩略图（含 18 条合并转发内视频）无法恢复 MP4；6/140 条语音无 SAPI 文本；SAPI 准确率有限；H.264 派生依赖本机 ffmpeg。
-- 详见 [ACCEPTANCE.md](ACCEPTANCE.md)、[LIMITATIONS.md](LIMITATIONS.md) 与 [CHANGELOG.md](../CHANGELOG.md)。
+- 详见 [ACCEPTANCE.md](https://github.com/HJSSSRX/wechat-forensics-gui/blob/main/docs/ACCEPTANCE.md)、[LIMITATIONS.md](https://github.com/HJSSSRX/wechat-forensics-gui/blob/main/docs/LIMITATIONS.md) 与 [CHANGELOG.md](https://github.com/HJSSSRX/wechat-forensics-gui/blob/main/CHANGELOG.md)。
 
 ## 许可与合规
 
-仅限本人所有或已获明确授权的设备、账号的合法本地取证、数据恢复与安全研究。详见 [LICENSE](../LICENSE)、[PRIVACY.md](../PRIVACY.md)、[SECURITY.md](../SECURITY.md)。
+仅限本人所有或已获明确授权的设备、账号的合法本地取证、数据恢复与安全研究。详见 [LICENSE](https://github.com/HJSSSRX/wechat-forensics-gui/blob/main/LICENSE)、[PRIVACY.md](https://github.com/HJSSSRX/wechat-forensics-gui/blob/main/PRIVACY.md)、[SECURITY.md](https://github.com/HJSSSRX/wechat-forensics-gui/blob/main/SECURITY.md)。

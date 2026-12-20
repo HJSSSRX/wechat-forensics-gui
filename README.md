@@ -15,13 +15,15 @@
 ## 下载与安装
 
 - **最新发布**：[GitHub Releases](https://github.com/HJSSSRX/wechat-forensics-gui/releases/latest)
-- 安装包：`微信取证分析系统-2.2.2-安装程序.exe`
+- 安装包：`WeChat-Forensics-2.2.2-Setup.exe`
   - 大小：**76,253,764 字节（约 72.72 MB）**
   - SHA-256：`303D0A78012D4D5434A801217E8D1095AF6910AA080CA96FE25001FF67D1BDB3`
 - Windows 10 / 11 x64；默认按当前用户安装到 `%LOCALAPPDATA%\Programs\微信取证分析系统`，**不需要管理员权限、不需要另装 Python、不联网**。
 - 安装包已带可离线运行的 Python 3.12 运行时与依赖（约 280 MB 解压后）；首次启动会进入四区工作台。
 
-> 校验：下载后可在 PowerShell 运行 `Get-FileHash .\微信取证分析系统-2.2.2-安装程序.exe -Algorithm SHA256`，应得到上面的值。安装包只由本仓库源码构建，发布页同时提供 `SHA256SUMS.txt`。
+> GitHub Release 资产名使用 ASCII：`WeChat-Forensics-2.2.2-Setup.exe`（本地构建中文名 `微信取证分析系统-2.2.2-安装程序.exe` 为同一文件、SHA 相同）。
+>
+> 校验：下载后可在 PowerShell 运行 `Get-FileHash .\WeChat-Forensics-2.2.2-Setup.exe -Algorithm SHA256`，应得到上面的值。安装包只由本仓库源码构建，发布页同时提供 `SHA256SUMS.txt`。
 
 详细步骤见 **[docs/USER_GUIDE.md](docs/USER_GUIDE.md)**；功能与验收见 **[docs/ACCEPTANCE.md](docs/ACCEPTANCE.md)**、**[CHANGELOG.md](CHANGELOG.md)**。
 
