@@ -98,6 +98,9 @@ flowchart TD
 
 - 源码运行：`requirements.txt` + 系统 Python 3.12；或直接使用 Release 安装包（内置 runtime）。
 - 安装包：Release 资产 `WeChat-Forensics-2.2.2-Setup.exe`，Inno Setup 6 中文向导、按当前用户安装、带 WinExe 启动器与内置 runtime。
+  - 构建源在 `packaging/`：`installer/wechat_forensics.iss`（Inno Setup 脚本）、`launcher/Launcher.cs` + `AssemblyInfo.cs.template` + `launcher.manifest` + `build_launcher.ps1`（WinExe 启动器）、`assets/`（许可、图标、向导图、中文语言文件）与 `build_installer.ps1`（启动器→载荷→ISCC→SHA-256）。
+  - `Launcher.cs` 定位安装目录内 `runtime\pythonw.exe` 与 `workbench_app.py`；持有一个与 `.iss` 的 `AppMutex` 同名的命名 Mutex；启动失败/异常退出写 `audit\launcher.log` 并弹中文 MessageBox。
+  - 安装包/启动器源码的详细构建步骤见 [packaging/README.md](../packaging/README.md)。
 - 仓库内**不提交** `runtime/` 与安装包；安装包通过 GitHub Releases 分发。
 - CI 仅做语法编译检查；真实取证链路需 Windows + 本机微信 + 授权数据，无法在公共 CI 运行。
 

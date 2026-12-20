@@ -102,6 +102,24 @@ python workbench_app.py
 
 > 注意：`extract_key_wechat.py` 的密钥提取涉及微信进程重启 / Frida 注入；请只在本人或已获明确授权的机器、账号上操作，并先阅读 **[docs/USER_GUIDE.md](docs/USER_GUIDE.md)**。
 
+## 构建 Windows 安装包
+
+安装器与启动器源码在 **`packaging/`**，可直接用于后续版本更新：
+
+- `packaging/installer/wechat_forensics.iss`：Inno Setup 6 安装脚本；
+- `packaging/launcher/Launcher.cs`、`AssemblyInfo.cs.template`、`launcher.manifest`、`build_launcher.ps1`：WinExe 启动器源码与编译脚本（Windows 自带 .NET Framework 4.x `csc.exe`）；
+- `packaging/assets/`：许可协议、图标、向导图、`ChineseSimplified.isl`、品牌图生成脚本；
+- `packaging/build_installer.ps1`：编译启动器 → 干净载荷 → ISCC → SHA-256 的一键构建脚本。
+
+```powershell
+# 需要 -AppDir 指向含 runtime/ 的完整应用目录（公共仓库不含 runtime）
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\packaging\build_installer.ps1 `
+  -AppDir "C:\path\to\app-with-runtime" -Version 2.2.2 `
+  -Iscc "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+```
+
+详细依赖、手工编译 `.iss` 与发布注意事项见 **[packaging/README.md](packaging/README.md)**。
+
 ## 架构
 
 ```mermaid
@@ -128,12 +146,14 @@ flowchart TD
 
 ```text
 wechat-forensics-gui/
-├─ app/                  PySide6 旧版完整界面 + 2.1+ 四区工作台（app/workbench）
+├─ app/                  PySide6 旧版完整界面 + 2.1+ 四区工作台
+│  └─ workbench/         工作台、还原/媒体快照/视频/语音模块 + restore_template/{index.html,app.js,style.css}
 ├─ analyze/              归一化分析、统计、关系、时间线、实体、资金、报告
 ├─ wechat/               微信 4.x 数据路径、Frida/密钥、SQLCipher 解密、图片/媒体工具与策略 JSON
 ├─ qq/                   QQ 相关实验模块（未跑通，不影响微信主流程）
 ├─ web/                  可选本地只读网页聊天查看服务
 ├─ tools/                安装完整性自检
+├─ packaging/            Inno Setup .iss、WinExe launcher 源码、assets 与构建脚本
 ├─ docs/                 用户指南、架构、验收、限制、隐私与安全
 ├─ docs/ci-workflow.sample.yml  可选轻量 CI 样例（Python 语法编译检查）
 ├─ requirements.txt      Python 依赖
@@ -144,7 +164,7 @@ wechat-forensics-gui/
 └─ LICENSE / SECURITY.md / PRIVACY.md / CONTRIBUTING.md / CHANGELOG.md
 ```
 
-**不包含在仓库中**：`runtime/`（安装包内置的 Python 运行时）、安装包 `.exe`、`wechat/keys/`、`decrypted/`、`evidence/`、`reports/`、`cases/`、`workbench/` 状态（包括 `media_snapshots` / `restore_runtime` / `exports`）、`audit/`、任何真实数据样本、日志与截图。`.gitignore` 已做兜底。
+**不包含在仓库中**：`runtime/`（安装包内置的 Python 运行时）、安装包 `.exe`、`wechat/keys/`、`decrypted/`、`evidence/`、`reports/`、`cases/`、根目录 `workbench/` 用户状态（包括 `media_snapshots` / `restore_runtime` / `exports`）、`audit/`、任何真实数据样本、日志与真实截图。`.gitignore` 已做兜底（注意 `app/workbench/` 是源码，不会被忽略）。
 
 ## 数据、隐私与安全
 

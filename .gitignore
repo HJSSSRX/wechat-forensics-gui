@@ -10,9 +10,12 @@ __pycache__/
 venv/
 
 # ── Bundled runtime & binaries (distributed via Releases, not git) ────
-runtime/
-dist/
-build/
+/runtime/
+/dist/
+/build/
+/release/
+/packaging/out/
+/packaging/work/
 *.exe
 *.msi
 *.dll
@@ -23,16 +26,17 @@ build/
 *.rar
 
 # ── Evidence / user data — MUST NEVER be committed ────────────────────
-decrypted/
-reports/
-evidence/
-cases/
-audit/
-workbench/
-media_snapshots/
-restore_runtime/
-exports/
-wechat/keys/
+/decrypted/
+/reports/
+/evidence/
+/cases/
+/audit/
+# 只忽略仓库根目录的工作台用户数据；app/workbench/ 是源码，必须被跟踪
+/workbench/
+/media_snapshots/
+/restore_runtime/
+/exports/
+/wechat/keys/
 **/keys/
 *.db
 *.db-shm
@@ -45,15 +49,16 @@ wechat/keys/
 *.wxgf
 
 # ── Local screenshots / export artifacts / QA scratch ─────────────────
-screenshots/
-原型截图/
-测试数据/
-演示记录/
+/screenshots/
+/原型截图/
+/测试数据/
+/演示记录/
 *.png
 !app_icon.png
 !docs/images/**/*.png
 !docs/images/**/*.jpg
 !docs/images/**/*.svg
+!/packaging/assets/*.png
 *.jpg
 *.jpeg
 *.mp4

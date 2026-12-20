@@ -1,0 +1,13 @@
+﻿// 由 build_launcher.ps1 使用 -Version 生成的程序集信息，请勿手工修改 @VERSION4@ 占位符。
+using System.Reflection;
+using System.Runtime.InteropServices;
+
+[assembly: AssemblyTitle("微信取证分析系统")]
+[assembly: AssemblyDescription("微信取证分析系统 Windows 启动器")]
+[assembly: AssemblyProduct("微信取证分析系统")]
+[assembly: AssemblyCompany("微信取证分析系统")]
+[assembly: AssemblyCopyright("Copyright © 2026")]
+[assembly: AssemblyVersion("@VERSION4@")]
+[assembly: AssemblyFileVersion("@VERSION4@")]
+[assembly: AssemblyInformationalVersion("@VERSION4@")]
+[assembly: ComVisible(false)]
